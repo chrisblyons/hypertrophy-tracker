@@ -12,129 +12,155 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    html,body{height:100%;background:#0d0d0f;color:#e8e6e0;font-family:'DM Mono','Courier New',monospace;-webkit-tap-highlight-color:transparent}
-    ::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:#111}::-webkit-scrollbar-thumb{background:#333;border-radius:2px}
+    html,body{height:100%;background:#0d0d0f;color:#f0eeea;font-family:'DM Mono','Courier New',monospace;-webkit-tap-highlight-color:transparent}
+    ::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:#111}::-webkit-scrollbar-thumb{background:#555;border-radius:2px}
     input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none}
     input[type=number]{-moz-appearance:textfield}
     #app{min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
     .header{padding:52px 20px 0;border-bottom:1px solid #1a1a1a;background:#0d0d0f;position:sticky;top:0;z-index:10}
     .header-top{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:16px}
-    .logo{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:#fff}
+    .logo{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:#ffffff}
     .logo span{color:#f97316}
-    .logo-sub{font-size:9px;color:#444;letter-spacing:0.15em;margin-top:2px}
+    .logo-sub{font-size:9px;color:#666;letter-spacing:0.15em;margin-top:2px}
     .week-ctrl{display:flex;align-items:center;gap:8px}
     .wk-btn{background:#111;border:1px solid #222;color:#777;width:28px;height:28px;border-radius:3px;cursor:pointer;font-family:inherit;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .15s}
-    .wk-btn:hover{border-color:#444;color:#ccc}
+    .wk-btn:hover{border-color:#666;color:#ccc}
     .week-num{text-align:center}
-    .week-label{font-size:10px;color:#444;letter-spacing:.1em}
+    .week-label{font-size:10px;color:#666;letter-spacing:.1em}
     .week-val{font-size:20px;font-weight:500;line-height:1}
     .week-deload{font-size:8px;color:#ef4444;letter-spacing:.1em}
     .tabs{display:flex;overflow-x:auto}
-    .tab-btn{background:none;border:none;color:#444;font-family:inherit;font-size:11px;letter-spacing:.1em;padding:8px 12px;cursor:pointer;border-bottom:2px solid transparent;transition:all .15s;text-transform:uppercase;white-space:nowrap}
-    .tab-btn.active{color:#e8e6e0;border-bottom-color:#e8e6e0}
+    .tab-btn{background:none;border:none;color:#666;font-family:inherit;font-size:11px;letter-spacing:.1em;padding:8px 12px;cursor:pointer;border-bottom:2px solid transparent;transition:all .15s;text-transform:uppercase;white-space:nowrap}
+    .tab-btn.active{color:#f0eeea;border-bottom-color:#f0eeea}
     .content{padding:16px 20px 40px}
     .day-btns{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
-    .day-btn{border:1px solid #222;background:#111;color:#777;padding:10px 20px;border-radius:4px;cursor:pointer;font-family:inherit;font-size:12px;letter-spacing:.08em;transition:all .15s;flex:1;text-align:center}
-    .day-btn:hover{border-color:#444;color:#bbb}
-    .ex-card{background:#0f0f11;border:1px solid #1e1e22;border-radius:6px;overflow:hidden;margin-bottom:14px}
-    .ex-header{padding:11px 14px;border-bottom:1px solid #1a1a1c}
+    .day-btn{border:1px solid #333;background:#161618;color:#aaa;padding:10px 20px;border-radius:4px;cursor:pointer;font-family:inherit;font-size:12px;letter-spacing:.08em;transition:all .15s;flex:1;text-align:center}
+    .day-btn:hover{border-color:#666;color:#bbb}
+    .ex-card{background:#0f0f11;border:1px solid #2a2a30;border-radius:6px;overflow:hidden;margin-bottom:14px}
+    .ex-header{padding:11px 14px;border-bottom:1px solid #252528}
     .ex-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
     .ex-left{flex:1}
     .ex-name-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-    .ex-name{font-size:13px;font-weight:500;color:#e8e6e0}
-    .ex-note{font-size:10px;color:#555;margin-top:3px}
+    .ex-name{font-size:13px;font-weight:500;color:#f0eeea}
+    .ex-note{font-size:10px;color:#888;margin-top:3px}
     .ex-suggestion{font-size:10px;margin-top:5px}
     .ex-next{font-size:9px;color:#3b82f6;margin-top:3px}
     .ex-right{text-align:right;flex-shrink:0}
     .ex-sets{font-size:11px}
-    .ex-rest{font-size:9px;color:#444;margin-top:2px}
+    .ex-rest{font-size:9px;color:#666;margin-top:2px}
     .phase-pill{display:inline-flex;align-items:center;padding:2px 9px;border-radius:20px;font-size:9px;letter-spacing:.1em;font-weight:500}
     .warmup-section{padding:8px 14px 4px;border-bottom:1px solid #151517}
-    .warmup-label{font-size:8px;color:#333;letter-spacing:.12em;margin-bottom:6px}
+    .warmup-label{font-size:8px;color:#555;letter-spacing:.12em;margin-bottom:6px}
     .warmup-row{display:flex;align-items:center;gap:8px;margin-bottom:4px}
-    .warmup-tag{font-size:9px;color:#2a2a2a;width:40px;text-align:right}
-    .warmup-info{font-size:10px;color:#333}
+    .warmup-tag{font-size:9px;color:#777;width:40px;text-align:right}
+    .warmup-info{font-size:10px;color:#555}
     .set-logger{padding:9px 14px}
     .set-col-headers{display:flex;gap:6px;margin-bottom:5px;padding-left:26px}
-    .set-col-label{font-size:8px;color:#333;letter-spacing:.1em;width:60px;text-align:center}
+    .set-col-label{font-size:8px;color:#555;letter-spacing:.1em;width:60px;text-align:center}
     .set-row{display:flex;align-items:center;gap:6px;margin-bottom:4px}
-    .set-num{font-size:10px;color:#2a2a2a;width:20px;text-align:right}
-    .log-input{background:#111;border:1px solid #222;color:#e8e6e0;padding:5px 8px;width:60px;border-radius:3px;font-family:inherit;font-size:12px;text-align:center;outline:none;transition:border .15s}
-    .log-input:focus{border-color:#555}
+    .set-num{font-size:10px;color:#777;width:20px;text-align:right}
+    .log-input{background:#111;border:1px solid #222;color:#f0eeea;padding:5px 8px;width:60px;border-radius:3px;font-family:inherit;font-size:12px;text-align:center;outline:none;transition:border .15s}
+    .log-input:focus{border-color:#888}
     .log-input.suggested{border-color:#1a3a2a;color:#10b981}
-    .save-btn{background:#1a1a1a;border:1px solid #2a2a2a;color:#666;padding:4px 8px;border-radius:3px;cursor:pointer;font-family:inherit;font-size:11px;transition:all .15s}
-    .save-btn:hover{border-color:#555;color:#aaa}
+    .save-btn{background:#1a1a1a;border:1px solid #444;color:#666;padding:4px 8px;border-radius:3px;cursor:pointer;font-family:inherit;font-size:11px;transition:all .15s}
+    .save-btn:hover{border-color:#888;color:#aaa}
     .save-btn.flashed{border-color:#10b981;color:#10b981}
-    .set-date{font-size:8px;color:#2a2a2a}
+    .set-date{font-size:8px;color:#777}
     .day-label-bar{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
     .day-label-pill{display:inline-block;padding:3px 10px;border-radius:3px}
     .day-label-text{font-size:10px;letter-spacing:.1em}
     .deload-note{font-size:9px;color:#ef4444;letter-spacing:.08em}
-    .section-title{font-size:9px;color:#444;letter-spacing:.12em;margin-bottom:16px}
+    .section-title{font-size:9px;color:#666;letter-spacing:.12em;margin-bottom:16px}
     .phase-legend{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
     .day-section{margin-bottom:20px}
     .day-section-label{font-size:9px;letter-spacing:.12em;margin-bottom:8px}
-    .analysis-row{background:#0f0f11;border:1px solid #1e1e22;border-radius:4px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
-    .analysis-name{font-size:12px;color:#c8c6c0;margin-bottom:2px}
+    .analysis-row{background:#0f0f11;border:1px solid #2a2a30;border-radius:4px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+    .analysis-name{font-size:12px;color:#dddbd5;margin-bottom:2px}
     .analysis-rotation{font-size:9px;color:#3b82f6;margin-bottom:3px}
     .analysis-tags{display:flex;gap:10px;flex-wrap:wrap}
     .tag-pr{font-size:9px;color:#10b981}
     .tag-stall{font-size:9px;color:#f97316}
-    .rules-box{background:#0f0f11;border:1px solid #1e1e22;border-radius:5px;padding:14px;margin-top:8px}
-    .rules-title{font-size:9px;color:#444;letter-spacing:.1em;margin-bottom:10px}
+    .rules-box{background:#0f0f11;border:1px solid #2a2a30;border-radius:5px;padding:14px;margin-top:8px}
+    .rules-title{font-size:9px;color:#666;letter-spacing:.1em;margin-bottom:10px}
     .rule-row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #151517;gap:12px}
-    .rule-key{font-size:10px;color:#555}
-    .rule-val{font-size:10px;color:#888;text-align:right}
-    .pr-row{background:#0f0f11;border:1px solid #1e1e22;border-radius:4px;padding:11px 14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-    .pr-name{font-size:12px;color:#c8c6c0}
-    .pr-week{font-size:9px;color:#444;margin-top:2px}
+    .rule-key{font-size:10px;color:#888}
+    .rule-val{font-size:10px;color:#bbb;text-align:right}
+    .pr-row{background:#0f0f11;border:1px solid #2a2a30;border-radius:4px;padding:11px 14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+    .pr-name{font-size:12px;color:#dddbd5}
+    .pr-week{font-size:9px;color:#666;margin-top:2px}
     .pr-weight{font-size:13px;color:#f97316}
-    .pr-vol{font-size:9px;color:#333;margin-top:2px}
+    .pr-vol{font-size:9px;color:#555;margin-top:2px}
     .stats-row{display:flex;gap:12px;margin-top:24px}
-    .stat-box{background:#0f0f11;border:1px solid #1e1e22;border-radius:4px;padding:14px;flex:1;text-align:center}
-    .stat-val{font-size:20px;color:#e8e6e0;font-weight:500}
-    .stat-label{font-size:8px;color:#444;letter-spacing:.1em;margin-top:3px}
+    .stat-box{background:#0f0f11;border:1px solid #2a2a30;border-radius:4px;padding:14px;flex:1;text-align:center}
+    .stat-val{font-size:20px;color:#f0eeea;font-weight:500}
+    .stat-label{font-size:8px;color:#666;letter-spacing:.1em;margin-top:3px}
     .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);display:flex;align-items:flex-end;z-index:100}
     .modal-sheet{background:#111;border:1px solid #222;border-radius:12px 12px 0 0;padding:20px;width:100%;max-height:60vh;overflow-y:auto;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
-    .modal-label{font-size:10px;color:#555;letter-spacing:.1em;margin-bottom:4px}
-    .modal-name{font-size:13px;color:#e8e6e0;margin-bottom:16px}
+    .modal-label{font-size:10px;color:#888;letter-spacing:.1em;margin-bottom:4px}
+    .modal-name{font-size:13px;color:#f0eeea;margin-bottom:16px}
     .alt-btn{background:#111;border:1px solid #222;color:#888;padding:8px 12px;border-radius:4px;cursor:pointer;font-family:inherit;font-size:12px;text-align:left;transition:all .15s;width:100%;margin-bottom:8px}
     .alt-btn:hover{border-color:#f97316;color:#f97316}
-    .alt-btn.cancel{color:#555;margin-top:4px}
+    .alt-btn.cancel{color:#888;margin-top:4px}
     /* Rest Timer */
     .rest-timer{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#111;border:1px solid #f97316;border-radius:12px;padding:14px 24px;z-index:50;display:flex;align-items:center;gap:16px;box-shadow:0 8px 32px rgba(0,0,0,.6)}
     .timer-ring{position:relative;width:48px;height:48px}
     .timer-ring svg{transform:rotate(-90deg)}
     .timer-ring-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:#f97316}
-    .timer-label{font-size:10px;color:#555;letter-spacing:.1em}
-    .timer-msg{font-size:12px;color:#e8e6e0}
-    .timer-skip{background:none;border:1px solid #333;color:#555;padding:4px 10px;border-radius:3px;cursor:pointer;font-family:inherit;font-size:10px}
+    .timer-label{font-size:10px;color:#888;letter-spacing:.1em}
+    .timer-msg{font-size:12px;color:#f0eeea}
+    .timer-skip{background:none;border:1px solid #555;color:#888;padding:4px 10px;border-radius:3px;cursor:pointer;font-family:inherit;font-size:10px}
     .timer-skip:hover{border-color:#666;color:#888}
     /* Protein bar */
-    .protein-bar{background:#0f0f11;border:1px solid #1e1e22;border-radius:6px;padding:14px;margin-bottom:20px}
+    .protein-bar{background:#0f0f11;border:1px solid #2a2a30;border-radius:6px;padding:14px;margin-bottom:20px}
     .protein-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-    .protein-title{font-size:10px;color:#444;letter-spacing:.1em}
-    .protein-val{font-size:13px;color:#e8e6e0}
+    .protein-title{font-size:10px;color:#666;letter-spacing:.1em}
+    .protein-val{font-size:13px;color:#f0eeea}
     .protein-track{height:4px;background:#1a1a1a;border-radius:2px;overflow:hidden;margin-bottom:8px}
     .protein-fill{height:100%;border-radius:2px;transition:width .3s}
     .protein-inputs{display:flex;gap:8px;align-items:center}
-    .protein-input{background:#111;border:1px solid #222;color:#e8e6e0;padding:5px 8px;width:70px;border-radius:3px;font-family:inherit;font-size:12px;text-align:center;outline:none}
+    .protein-input{background:#111;border:1px solid #222;color:#f0eeea;padding:5px 8px;width:70px;border-radius:3px;font-family:inherit;font-size:12px;text-align:center;outline:none}
     .protein-add-btn{background:#111;border:1px solid #222;color:#777;padding:5px 10px;border-radius:3px;cursor:pointer;font-family:inherit;font-size:11px;transition:all .15s}
     .protein-add-btn:hover{border-color:#10b981;color:#10b981}
-    .protein-reset{background:none;border:none;color:#333;font-family:inherit;font-size:10px;cursor:pointer;margin-left:auto}
-    .protein-reset:hover{color:#555}
+    .protein-reset{background:none;border:none;color:#555;font-family:inherit;font-size:10px;cursor:pointer;margin-left:auto}
+    .protein-reset:hover{color:#888}
     /* Coach */
-    .coach-input{background:#111;border:1px solid #222;color:#e8e6e0;padding:10px 12px;border-radius:4px;font-family:inherit;font-size:12px;width:100%;resize:none;outline:none;line-height:1.5;min-height:72px}
+    .coach-input{background:#111;border:1px solid #222;color:#f0eeea;padding:10px 12px;border-radius:4px;font-family:inherit;font-size:12px;width:100%;resize:none;outline:none;line-height:1.5;min-height:72px}
     @keyframes spin{to{transform:rotate(360deg)}}
+    ::placeholder{color:#555 !important}
+    .sim-card{background:#0f0f11;border:1px solid #1e1e22;border-radius:6px;margin-bottom:14px;overflow:hidden}
+    .sim-card-header{padding:10px 14px;border-bottom:1px solid #1a1a1c;display:flex;justify-content:space-between;align-items:center}
+    .sim-ex-name{font-size:12px;font-weight:500;color:#f0eeea}
+    .sim-pool{font-size:9px;color:#666;margin-top:2px}
+    .sim-table{width:100%;border-collapse:collapse}
+    .sim-table th{font-size:8px;color:#666;letter-spacing:.1em;padding:6px 10px;text-align:left;border-bottom:1px solid #1a1a1c}
+    .sim-table td{font-size:11px;padding:5px 10px;border-bottom:1px solid #111;color:#ccc}
+    .sim-table tr:last-child td{border-bottom:none}
+    .sim-acc{color:#3b82f6}
+    .sim-int{color:#f97316}
+    .sim-rea{color:#a855f7}
+    .sim-prog{color:#10b981}
+    .sim-hold{color:#f97316}
+    .sim-reg{color:#ef4444}
+    .sim-changed{background:rgba(59,130,246,0.08)}
+    input,textarea,select{color:#f0eeea !important}
+    .set-date{color:#666 !important}
+    .chart-card{background:#0f0f11;border:1px solid #2a2a30;border-radius:6px;padding:14px;margin-bottom:14px}
+    .chart-title{font-size:10px;color:#f0eeea;margin-bottom:4px;font-weight:500}
+    .chart-sub{font-size:9px;color:#666;margin-bottom:12px}
+    .chart-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+    .chart-tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+    .chart-tab{background:#111;border:1px solid #222;color:#888;padding:5px 12px;border-radius:3px;cursor:pointer;font-family:inherit;font-size:10px;letter-spacing:.08em;transition:all .15s}
+    .chart-tab.active{color:#f97316;border-color:#f97316;background:rgba(249,115,22,0.08)}
+    .no-data{color:#555;font-size:11px;text-align:center;padding:30px 0}
     .core-finisher{background:#0d1117;border:1px solid #1e2a1e;border-radius:6px;overflow:hidden;margin-bottom:14px}
     .core-header{padding:10px 14px;border-bottom:1px solid #1a2a1a;display:flex;justify-content:space-between;align-items:center}
     .core-title{font-size:10px;color:#10b981;letter-spacing:.12em}
     .core-subtitle{font-size:9px;color:#2a4a2a}
     .core-row{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;border-bottom:1px solid #111}
-    .core-name{font-size:12px;color:#c8c6c0}
-    .core-note{font-size:9px;color:#444;margin-top:2px}
+    .core-name{font-size:12px;color:#dddbd5}
+    .core-note{font-size:9px;color:#666;margin-top:2px}
     .core-meta{text-align:right;font-size:11px;color:#10b981;flex-shrink:0}
-    .core-rest{font-size:9px;color:#333;margin-top:2px}
+    .core-rest{font-size:9px;color:#555;margin-top:2px}
   </style>
 </head>
 <body>
@@ -223,28 +249,69 @@ let S={
 // ═══════════════════════════════════════════════════════════════════
 // HELPERS
 // ═══════════════════════════════════════════════════════════════════
-const lk=(w,d,i)=>`w${w}_${d}_${i}`;
+// Log by exercise NAME so phase rotations don't break history
+const lk=(w,d,i)=>`w${w}_${d}_${i}`; // legacy slot key (kept for compat)
+const nk=(w,exName)=>'n_'+w+'_'+exName.toLowerCase().replace(/[^a-z0-9]/g,'_').replace(/_+/g,'_'); // name-based key
 const today=()=>new Date().toISOString().split('T')[0];
 
 function getSetOutcome(sets,repMin,repMax){
   const logged=Object.values(sets||{}).filter(s=>s.weight&&s.reps);
   if(!logged.length)return null;
-  return logged.every(s=>parseInt(s.reps)>=repMax)?'progress'
-        :logged.some(s=>parseInt(s.reps)<repMin)?'regress':'hold';
+  const hitTop=logged.filter(s=>parseInt(s.reps)>=repMax).length;
+  const missedMin=logged.filter(s=>parseInt(s.reps)<repMin).length;
+  // Progress: majority of sets hit top of range
+  if(hitTop/logged.length>0.5)return'progress';
+  // Regress: majority of sets missed minimum
+  if(missedMin/logged.length>0.5)return'regress';
+  return'hold';
 }
 function getLastWeight(sets){
   const logged=Object.values(sets||{}).filter(s=>s.weight);
   return logged.length?parseFloat(logged[logged.length-1].weight):null;
 }
 function getPhaseForEx(day,exIdx){
-  const ovr=S.logs._overrides?.[`${day}_${exIdx}`];
+  const ovr=S.logs._overrides?.[day+'_'+exIdx];
   if(ovr!==undefined)return Object.keys(PHASES)[ovr];
+
+  const pool=PROGRAM[day].exercises[exIdx].pool;
+  const exType=PROGRAM[day].exercises[exIdx].type;
+
+  // Build history using name-based keys across all pool variations
   const history=[];
-  for(let w=1;w<S.weekNum;w++){const sets=S.logs[lk(w,day,exIdx)];if(sets)history.push(sets);}
+  for(let w=1;w<S.weekNum;w++){
+    let found=null;
+    pool.forEach(name=>{
+      const sets=S.logs[nk(w,name)];
+      if(sets&&Object.values(sets).some(s=>s.weight&&s.reps))found=sets;
+    });
+    if(!found){const sets=S.logs[lk(w,day,exIdx)];if(sets)found=sets;}
+    if(found)history.push({sets:found,week:w});
+  }
   if(!history.length)return'accumulation';
+
+  // Walk backwards through history, using the correct phase rep range for each week
+  // to determine if that week was a progress/hold/regress
   let stall=0,pr=0;
+  // Reconstruct phase at each historical week
   for(let i=history.length-1;i>=0;i--){
-    const o=getSetOutcome(history[i],6,15);
+    // Determine what phase they were in at week i by re-running on prior history
+    let histPhase='accumulation';
+    if(i>0){
+      const subHist=history.slice(0,i);
+      let s=0,p=0;
+      for(let j=subHist.length-1;j>=0;j--){
+        const pc2=PHASES[histPhase][exType];
+        const o2=getSetOutcome(Object.values(subHist[j].sets),pc2.repMin,pc2.repMax);
+        if(o2==='hold'||o2==='regress'){s++;p=0;}
+        else if(o2==='progress'){p++;s=0;}
+        else break;
+        if(s>=3)histPhase='accumulation';
+        else if(p>=4)histPhase='realization';
+        else if(p>=2)histPhase='intensification';
+      }
+    }
+    const pc=PHASES[histPhase][exType];
+    const o=getSetOutcome(Object.values(history[i].sets),pc.repMin,pc.repMax);
     if(o==='hold'||o==='regress'){stall++;pr=0;}
     else if(o==='progress'){pr++;stall=0;}
     else break;
@@ -258,29 +325,55 @@ function getPoolIdx(day,exIdx){return PHASES[getPhaseForEx(day,exIdx)].index;}
 function getExField(day,exIdx,field){return PROGRAM[day].exercises[exIdx][field][getPoolIdx(day,exIdx)];}
 function getNextExName(day,exIdx){const ni=(getPoolIdx(day,exIdx)+1)%3;return PROGRAM[day].exercises[exIdx].pool[ni];}
 function analyseEx(day,exIdx){
+  const pool=PROGRAM[day].exercises[exIdx].pool;
   let stall=0,pr=0;
   for(let i=S.weekNum-2;i>=0;i--){
-    const sets=S.logs[lk(i+1,day,exIdx)];if(!sets)break;
-    const o=getSetOutcome(sets,6,15);
+    let found=null;
+    pool.forEach(name=>{const s=S.logs[nk(i+1,name)];if(s&&Object.values(s).some(x=>x.weight&&x.reps))found=s;});
+    if(!found){found=S.logs[lk(i+1,day,exIdx)];}
+    if(!found)break;
+    const o=getSetOutcome(found,6,15);
     if(o==='hold'||o==='regress'){stall++;pr=0;}
     else if(o==='progress'){pr++;stall=0;}
     else break;
   }
   return{stallWeeks:stall,prStreak:pr};
 }
-function roundTo2pt5(val){return Math.max(5,Math.round(val/2.5)*2.5);}
-function calcSuggested(prevSets,phase,exType){
-  if(!prevSets)return null;
+function roundTo5(val){return Math.max(5,Math.round(val/5)*5);}
+function roundTo2pt5(val){return roundTo5(val);}
+
+// Get last logged sets for an exercise by name across entire pool, searching backwards
+function getPrevSetsByName(day,exIdx,weekNum){
+  const pool=PROGRAM[day].exercises[exIdx].pool;
+  // Search backwards up to 6 weeks to find most recent data for any variation in pool
+  for(let w=weekNum-1;w>=Math.max(1,weekNum-6);w--){
+    for(let i=0;i<pool.length;i++){
+      const sets=S.logs[nk(w,pool[i])];
+      if(sets&&Object.values(sets).some(s=>s.weight&&s.reps))return{sets,fromWeek:w,exName:pool[i]};
+    }
+    // Fallback: legacy slot-based key
+    const sets=S.logs[lk(w,day,exIdx)];
+    if(sets&&Object.values(sets).some(s=>s.weight&&s.reps))return{sets,fromWeek:w,exName:pool[0]};
+  }
+  return null;
+}
+
+function calcSuggested(day,exIdx,phase,exType){
+  const prev=getPrevSetsByName(day,exIdx,S.weekNum);
+  if(!prev)return null;
   const pc=PHASES[phase][exType];
-  const outcome=getSetOutcome(prevSets,pc.repMin,pc.repMax);
-  const bw=getLastWeight(prevSets);
+  // Use current phase rep range for outcome — this is the key fix
+  // so suggestion and phase detection use the same standard
+  const sets=Object.values(prev.sets).filter(s=>s.weight&&s.reps);
+  const outcome=getSetOutcome(sets,pc.repMin,pc.repMax);
+  const bw=getLastWeight(prev.sets);
   if(!bw)return null;
-  // Percentage-based progression: +2.5% up, -5% down, rounded to nearest 2.5lbs
+  // Percentage-based: +2.5% progress, -5% regress, hold same
   const raw=outcome==='progress'?bw*1.025:outcome==='regress'?bw*0.95:bw;
   const suggested=roundTo2pt5(raw);
-  // If progression rounds to same weight, force minimum +2.5lb bump
-  const final=outcome==='progress'&&suggested<=bw?bw+2.5:suggested;
-  return{suggested:roundTo2pt5(final),outcome,baseWeight:roundTo2pt5(bw)};
+  const final=outcome==='progress'&&suggested<=bw?roundTo5(bw+5):suggested;
+  const sameEx=prev.exName===getExField(day,exIdx,'pool');
+  return{suggested:roundTo2pt5(final),outcome,baseWeight:roundTo2pt5(bw),sameEx,exName:prev.exName};
 }
 
 // Warm-up sets: 40%, 60%, 80% of working weight, capped to compound only
@@ -364,6 +457,62 @@ function addProtein(g){
 }
 function resetProtein(){S.protein={date:today(),grams:0};save(LS.PROTEIN,S.protein);}
 
+const SIM_DATA={"Push":[{"name":"Barbell Bench Press","pool":["Barbell Bench Press","Incline Barbell Press","Close-Grip Bench Press"],"results":[{"week":1,"exercise":"Barbell Bench Press","phase":"Accumulation","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":190},{"week":2,"exercise":"Barbell Bench Press","phase":"Accumulation","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":195},{"week":3,"exercise":"Incline Barbell Press","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":200},{"week":4,"exercise":"Incline Barbell Press","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":205},{"week":5,"exercise":"Incline Barbell Press","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":210},{"week":6,"exercise":"Incline Barbell Press","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":215},{"week":7,"exercise":"Incline Barbell Press","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":220},{"week":8,"exercise":"Incline Barbell Press","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":225}]},{"name":"Incline DB Press","pool":["Incline DB Press","Cable Incline Fly","Pec Deck"],"results":[{"week":1,"exercise":"Incline DB Press","phase":"Accumulation","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":67.5},{"week":2,"exercise":"Incline DB Press","phase":"Accumulation","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":70},{"week":3,"exercise":"Cable Incline Fly","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":72.5},{"week":4,"exercise":"Cable Incline Fly","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":75},{"week":5,"exercise":"Cable Incline Fly","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":77.5},{"week":6,"exercise":"Cable Incline Fly","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":80},{"week":7,"exercise":"Cable Incline Fly","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":82.5},{"week":8,"exercise":"Cable Incline Fly","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":85}]},{"name":"Seated DB Shoulder Press","pool":["Seated DB Shoulder Press","Barbell OHP","Arnold Press"],"results":[{"week":1,"exercise":"Seated DB Shoulder Press","phase":"Accumulation","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":52.5},{"week":2,"exercise":"Seated DB Shoulder Press","phase":"Accumulation","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":55},{"week":3,"exercise":"Barbell OHP","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":57.5},{"week":4,"exercise":"Barbell OHP","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":60},{"week":5,"exercise":"Barbell OHP","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":62.5},{"week":6,"exercise":"Barbell OHP","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":65},{"week":7,"exercise":"Barbell OHP","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":67.5},{"week":8,"exercise":"Barbell OHP","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":70}]},{"name":"Cable Lateral Raise","pool":["Cable Lateral Raise","DB Lateral Raise","Machine Lateral Raise"],"results":[{"week":1,"exercise":"Cable Lateral Raise","phase":"Accumulation","sets":"3\u00d712-15","repsLogged":"15,15,13","outcome":"progress","nextWeight":30},{"week":2,"exercise":"Cable Lateral Raise","phase":"Accumulation","sets":"3\u00d712-15","repsLogged":"15,15,13","outcome":"progress","nextWeight":32.5},{"week":3,"exercise":"DB Lateral Raise","phase":"Intensification","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":35},{"week":4,"exercise":"DB Lateral Raise","phase":"Intensification","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":37.5},{"week":5,"exercise":"DB Lateral Raise","phase":"Intensification","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":40},{"week":6,"exercise":"DB Lateral Raise","phase":"Intensification","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":42.5},{"week":7,"exercise":"DB Lateral Raise","phase":"Intensification","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":45},{"week":8,"exercise":"DB Lateral Raise","phase":"Intensification","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":47.5}]},{"name":"Tricep Rope Pushdown","pool":["Tricep Rope Pushdown","Overhead Tricep Extension","Tricep Dips"],"results":[{"week":1,"exercise":"Tricep Rope Pushdown","phase":"Accumulation","sets":"3\u00d712-15","repsLogged":"15,15,13","outcome":"progress","nextWeight":57.5},{"week":2,"exercise":"Tricep Rope Pushdown","phase":"Accumulation","sets":"3\u00d712-15","repsLogged":"15,15,13","outcome":"progress","nextWeight":60},{"week":3,"exercise":"Overhead Tricep Extension","phase":"Intensification","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":62.5},{"week":4,"exercise":"Overhead Tricep Extension","phase":"Intensification","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":65},{"week":5,"exercise":"Overhead Tricep Extension","phase":"Intensification","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":67.5},{"week":6,"exercise":"Overhead Tricep Extension","phase":"Intensification","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":70},{"week":7,"exercise":"Overhead Tricep Extension","phase":"Intensification","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":72.5},{"week":8,"exercise":"Overhead Tricep Extension","phase":"Intensification","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":75}]}],"Pull":[{"name":"Weighted Pull-Up","pool":["Weighted Pull-Up","Lat Pulldown","Chest-Supported Row"],"results":[{"week":1,"exercise":"Weighted Pull-Up","phase":"Accumulation","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":27.5},{"week":2,"exercise":"Weighted Pull-Up","phase":"Accumulation","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":30},{"week":3,"exercise":"Lat Pulldown","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":32.5},{"week":4,"exercise":"Lat Pulldown","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":35},{"week":5,"exercise":"Lat Pulldown","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":37.5},{"week":6,"exercise":"Lat Pulldown","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":40},{"week":7,"exercise":"Lat Pulldown","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":42.5},{"week":8,"exercise":"Lat Pulldown","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":45}]},{"name":"Barbell Row","pool":["Barbell Row","Dumbbell Row","Pendlay Row"],"results":[{"week":1,"exercise":"Barbell Row","phase":"Accumulation","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":137.5},{"week":2,"exercise":"Barbell Row","phase":"Accumulation","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":140},{"week":3,"exercise":"Dumbbell Row","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":142.5},{"week":4,"exercise":"Dumbbell Row","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":145},{"week":5,"exercise":"Dumbbell Row","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":147.5},{"week":6,"exercise":"Dumbbell Row","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":150},{"week":7,"exercise":"Dumbbell Row","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":155},{"week":8,"exercise":"Dumbbell Row","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":160}]},{"name":"Seated Cable Row","pool":["Seated Cable Row","Machine Row","T-Bar Row"],"results":[{"week":1,"exercise":"Seated Cable Row","phase":"Accumulation","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":102.5},{"week":2,"exercise":"Seated Cable Row","phase":"Accumulation","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":105},{"week":3,"exercise":"Machine Row","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":107.5},{"week":4,"exercise":"Machine Row","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":110},{"week":5,"exercise":"Machine Row","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":112.5},{"week":6,"exercise":"Machine Row","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":115},{"week":7,"exercise":"Machine Row","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":117.5},{"week":8,"exercise":"Machine Row","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":120}]},{"name":"Incline DB Curl","pool":["Incline DB Curl","Spider Curl","Preacher Curl"],"results":[{"week":1,"exercise":"Incline DB Curl","phase":"Accumulation","sets":"3\u00d712-15","repsLogged":"15,15,13","outcome":"progress","nextWeight":32.5},{"week":2,"exercise":"Incline DB Curl","phase":"Accumulation","sets":"3\u00d712-15","repsLogged":"15,15,13","outcome":"progress","nextWeight":35},{"week":3,"exercise":"Spider Curl","phase":"Intensification","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":37.5},{"week":4,"exercise":"Spider Curl","phase":"Intensification","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":40},{"week":5,"exercise":"Spider Curl","phase":"Intensification","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":42.5},{"week":6,"exercise":"Spider Curl","phase":"Intensification","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":45},{"week":7,"exercise":"Spider Curl","phase":"Intensification","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":47.5},{"week":8,"exercise":"Spider Curl","phase":"Intensification","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":50}]},{"name":"Face Pull","pool":["Face Pull","Rear Delt Fly","Band Pull-Apart"],"results":[{"week":1,"exercise":"Face Pull","phase":"Accumulation","sets":"3\u00d712-15","repsLogged":"15,15,13","outcome":"progress","nextWeight":52.5},{"week":2,"exercise":"Face Pull","phase":"Accumulation","sets":"3\u00d712-15","repsLogged":"15,15,13","outcome":"progress","nextWeight":55},{"week":3,"exercise":"Rear Delt Fly","phase":"Intensification","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":57.5},{"week":4,"exercise":"Rear Delt Fly","phase":"Intensification","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":60},{"week":5,"exercise":"Rear Delt Fly","phase":"Intensification","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":62.5},{"week":6,"exercise":"Rear Delt Fly","phase":"Intensification","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":65},{"week":7,"exercise":"Rear Delt Fly","phase":"Intensification","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":67.5},{"week":8,"exercise":"Rear Delt Fly","phase":"Intensification","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":70}]}],"Legs":[{"name":"Barbell Back Squat","pool":["Barbell Back Squat","Hack Squat","Barbell Front Squat"],"results":[{"week":1,"exercise":"Barbell Back Squat","phase":"Accumulation","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":190},{"week":2,"exercise":"Barbell Back Squat","phase":"Accumulation","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":195},{"week":3,"exercise":"Hack Squat","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":200},{"week":4,"exercise":"Hack Squat","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":205},{"week":5,"exercise":"Hack Squat","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":210},{"week":6,"exercise":"Hack Squat","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":215},{"week":7,"exercise":"Hack Squat","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":220},{"week":8,"exercise":"Hack Squat","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":225}]},{"name":"Romanian Deadlift","pool":["Romanian Deadlift","Stiff-Leg Deadlift","Single-Leg RDL"],"results":[{"week":1,"exercise":"Romanian Deadlift","phase":"Accumulation","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":160},{"week":2,"exercise":"Romanian Deadlift","phase":"Accumulation","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":165},{"week":3,"exercise":"Stiff-Leg Deadlift","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":170},{"week":4,"exercise":"Stiff-Leg Deadlift","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":175},{"week":5,"exercise":"Stiff-Leg Deadlift","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":180},{"week":6,"exercise":"Stiff-Leg Deadlift","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":185},{"week":7,"exercise":"Stiff-Leg Deadlift","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":190},{"week":8,"exercise":"Stiff-Leg Deadlift","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":195}]},{"name":"Bulgarian Split Squat","pool":["Bulgarian Split Squat","Reverse Lunge","Step-Up"],"results":[{"week":1,"exercise":"Bulgarian Split Squat","phase":"Accumulation","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":42.5},{"week":2,"exercise":"Bulgarian Split Squat","phase":"Accumulation","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":45},{"week":3,"exercise":"Reverse Lunge","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":47.5},{"week":4,"exercise":"Reverse Lunge","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":50},{"week":5,"exercise":"Reverse Lunge","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":52.5},{"week":6,"exercise":"Reverse Lunge","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":55},{"week":7,"exercise":"Reverse Lunge","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":57.5},{"week":8,"exercise":"Reverse Lunge","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":60}]},{"name":"Leg Curl (Lying)","pool":["Leg Curl (Lying)","Leg Curl (Seated)","Nordic Curl"],"results":[{"week":1,"exercise":"Leg Curl (Lying)","phase":"Accumulation","sets":"3\u00d712-15","repsLogged":"15,15,13","outcome":"progress","nextWeight":92.5},{"week":2,"exercise":"Leg Curl (Lying)","phase":"Accumulation","sets":"3\u00d712-15","repsLogged":"15,15,13","outcome":"progress","nextWeight":95},{"week":3,"exercise":"Leg Curl (Seated)","phase":"Intensification","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":97.5},{"week":4,"exercise":"Leg Curl (Seated)","phase":"Intensification","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":100},{"week":5,"exercise":"Leg Curl (Seated)","phase":"Intensification","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":102.5},{"week":6,"exercise":"Leg Curl (Seated)","phase":"Intensification","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":105},{"week":7,"exercise":"Leg Curl (Seated)","phase":"Intensification","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":107.5},{"week":8,"exercise":"Leg Curl (Seated)","phase":"Intensification","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":110}]},{"name":"Hip Thrust","pool":["Hip Thrust","Glute Bridge","45\u00b0 Back Extension"],"results":[{"week":1,"exercise":"Hip Thrust","phase":"Accumulation","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":137.5},{"week":2,"exercise":"Hip Thrust","phase":"Accumulation","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":140},{"week":3,"exercise":"Glute Bridge","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":142.5},{"week":4,"exercise":"Glute Bridge","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":145},{"week":5,"exercise":"Glute Bridge","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":147.5},{"week":6,"exercise":"Glute Bridge","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":150},{"week":7,"exercise":"Glute Bridge","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":155},{"week":8,"exercise":"Glute Bridge","phase":"Intensification","sets":"4\u00d76-8","repsLogged":"8,8,6","outcome":"progress","nextWeight":160}]},{"name":"Leg Extension","pool":["Leg Extension","Spanish Squat","Sissy Squat"],"results":[{"week":1,"exercise":"Leg Extension","phase":"Accumulation","sets":"3\u00d712-15","repsLogged":"15,15,13","outcome":"progress","nextWeight":97.5},{"week":2,"exercise":"Leg Extension","phase":"Accumulation","sets":"3\u00d712-15","repsLogged":"15,15,13","outcome":"progress","nextWeight":100},{"week":3,"exercise":"Spanish Squat","phase":"Intensification","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":102.5},{"week":4,"exercise":"Spanish Squat","phase":"Intensification","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":105},{"week":5,"exercise":"Spanish Squat","phase":"Intensification","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":107.5},{"week":6,"exercise":"Spanish Squat","phase":"Intensification","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":110},{"week":7,"exercise":"Spanish Squat","phase":"Intensification","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":112.5},{"week":8,"exercise":"Spanish Squat","phase":"Intensification","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":115}]},{"name":"Standing Calf Raise","pool":["Standing Calf Raise","Seated Calf Raise","Single-Leg Calf Raise"],"results":[{"week":1,"exercise":"Standing Calf Raise","phase":"Accumulation","sets":"3\u00d712-15","repsLogged":"15,15,13","outcome":"progress","nextWeight":102.5},{"week":2,"exercise":"Standing Calf Raise","phase":"Accumulation","sets":"3\u00d712-15","repsLogged":"15,15,13","outcome":"progress","nextWeight":105},{"week":3,"exercise":"Seated Calf Raise","phase":"Intensification","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":107.5},{"week":4,"exercise":"Seated Calf Raise","phase":"Intensification","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":110},{"week":5,"exercise":"Seated Calf Raise","phase":"Intensification","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":112.5},{"week":6,"exercise":"Seated Calf Raise","phase":"Intensification","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":115},{"week":7,"exercise":"Seated Calf Raise","phase":"Intensification","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":117.5},{"week":8,"exercise":"Seated Calf Raise","phase":"Intensification","sets":"3\u00d710-12","repsLogged":"12,12,10","outcome":"progress","nextWeight":120}]}]};
+
+// ═══════════════════════════════════════════════════════════════════
+// CHART HELPERS
+// ═══════════════════════════════════════════════════════════════════
+function buildHistory(day){
+  const hist={};
+  PROGRAM[day].exercises.forEach((ex,exIdx)=>{
+    ex.pool.forEach((name)=>{
+      for(let w=1;w<=S.weekNum;w++){
+        const sets=Object.values(S.logs[lk(w,day,exIdx)]||{}).filter(s=>s.weight&&s.reps);
+        if(sets.length){
+          const maxW=Math.max(...sets.map(s=>parseFloat(s.weight)));
+          const totalVol=sets.reduce((a,s)=>a+parseFloat(s.weight)*parseFloat(s.reps),0);
+          const avgReps=Math.round(sets.reduce((a,s)=>a+parseInt(s.reps),0)/sets.length);
+          if(!hist[name])hist[name]=[];
+          hist[name].push({week:w,weight:maxW,vol:Math.round(totalVol),reps:avgReps});
+        }
+      }
+    });
+  });
+  return hist;
+}
+
+function buildChart(data,metric,color){
+  if(!data||data.length<2)return'<div class="no-data">Need 2+ weeks of data to draw chart</div>';
+  const vals=data.map(d=>d[metric]);
+  const minV=Math.min(...vals);
+  const maxV=Math.max(...vals);
+  const range=maxV-minV||1;
+  const W=300,H=70,pad=8;
+  const pts=data.map((d,i)=>{
+    const x=pad+(i/(data.length-1))*(W-pad*2);
+    const y=H-pad-((d[metric]-minV)/range)*(H-pad*2);
+    return{x,y,week:d.week,val:d[metric]};
+  });
+  const pathD=pts.map((p,i)=>(i===0?'M':'L')+p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ');
+  const areaD=pathD+' L'+pts[pts.length-1].x.toFixed(1)+','+H+' L'+pts[0].x.toFixed(1)+','+H+' Z';
+  const dots=pts.map(p=>'<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="3" fill="'+color+'" />').join('');
+  const labels=pts.map(p=>'<text x="'+p.x.toFixed(1)+'" y="'+(H+14)+'" text-anchor="middle" font-size="8" fill="#666">W'+p.week+'</text>').join('');
+  const valLabels=pts.map((p,i)=>{
+    const anchor=i===0?'start':i===pts.length-1?'end':'middle';
+    return'<text x="'+p.x.toFixed(1)+'" y="'+(p.y-6).toFixed(1)+'" text-anchor="'+anchor+'" font-size="8" fill="'+color+'">'+p.val+'</text>';
+  }).join('');
+  const gId='g'+color.replace('#','');
+  return '<div class="chart-wrap"><svg viewBox="0 0 '+W+' '+(H+20)+'" width="100%" style="min-width:200px;max-width:400px">'
+    +'<defs><linearGradient id="'+gId+'" x1="0" y1="0" x2="0" y2="1">'
+    +'<stop offset="0%" stop-color="'+color+'" stop-opacity="0.3"/>'
+    +'<stop offset="100%" stop-color="'+color+'" stop-opacity="0"/>'
+    +'</linearGradient></defs>'
+    +'<path d="'+areaD+'" fill="url(#'+gId+')" />'
+    +'<path d="'+pathD+'" fill="none" stroke="'+color+'" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>'
+    +dots+valLabels+labels
+    +'</svg></div>';
+}
+
 // ═══════════════════════════════════════════════════════════════════
 // RENDER
 // ═══════════════════════════════════════════════════════════════════
@@ -371,7 +520,7 @@ function render(){
   const{weekNum,activeDay,tab,swapModal}=S;
   const isDeload=weekNum%4===0;
   const dayKeys=Object.keys(PROGRAM);
-  const tabs=["program","analysis","progress","nutrition","coach"];
+  const tabs=["program","analysis","progress","simulation","nutrition","coach"];
 
   let html=`<div class="header">
     <div class="header-top">
@@ -383,7 +532,7 @@ function render(){
         <button class="wk-btn" onclick="adjustWeek(-1)">−</button>
         <div class="week-num">
           <div class="week-label">WEEK</div>
-          <div class="week-val" style="color:${isDeload?'#ef4444':'#e8e6e0'}">${weekNum}</div>
+          <div class="week-val" style="color:${isDeload?'#ef4444':'#f0eeea'}">${weekNum}</div>
           ${isDeload?'<div class="week-deload">DELOAD</div>':""}
         </div>
         <button class="wk-btn" onclick="adjustWeek(1)">+</button>
@@ -416,22 +565,25 @@ function render(){
       const exNote=getExField(activeDay,exIdx,'note');
       const exRest=getExField(activeDay,exIdx,'rest');
       const nextEx=getNextExName(activeDay,exIdx);
-      const prevSets=S.logs[lk(weekNum-1,activeDay,exIdx)];
-      const suggestion=weekNum>1?calcSuggested(prevSets,phase,ex.type):null;
+      const suggestion=weekNum>1?calcSuggested(activeDay,exIdx,phase,ex.type):null;
       const displaySets=isDeload?Math.max(1,Math.ceil(pc.sets*.6)):pc.sets;
       const{stallWeeks,prStreak}=analyseEx(activeDay,exIdx);
       const SC={progress:'#10b981',hold:'#f97316',regress:'#ef4444'};
 
       // Working weight for warm-up calc
-      const thisWeekWeight=getLastWeight(S.logs[lk(weekNum,activeDay,exIdx)]);
-      const workingWeight=suggestion?.suggested||getLastWeight(prevSets)||thisWeekWeight||null;
+      const thisWeekSets=S.logs[nk(weekNum,getExField(activeDay,exIdx,'pool'))]||S.logs[lk(weekNum,activeDay,exIdx)];
+      const thisWeekWeight=getLastWeight(thisWeekSets);
+      const workingWeight=suggestion?.suggested||thisWeekWeight||null;
       const warmups=ex.type==="compound"?buildWarmupSets(workingWeight):[];
 
-      const suggText=(suggestion&&!isDeload)?`<div class="ex-suggestion" style="color:${SC[suggestion.outcome]}">
-        ${suggestion.outcome==="progress"?`↑ Increase to ${suggestion.suggested}lbs (+${ex.type==="compound"?5:2.5}lbs)`
-        :suggestion.outcome==="hold"?`= Hold at ${suggestion.suggested}lbs`
-        :`↓ Drop to ${suggestion.suggested}lbs (-5%)`}
-      </div>`:``;
+      const suggText=(suggestion&&!isDeload)
+        ?('<div class="ex-suggestion" style="color:'+SC[suggestion.outcome]+'">'
+          +(suggestion.outcome==='progress'?'&#8593; Increase to '+suggestion.suggested+'lbs (+2.5%)'
+          :suggestion.outcome==='hold'?'= Hold at '+suggestion.suggested+'lbs'
+          :'&#8595; Drop to '+suggestion.suggested+'lbs (-5%)')
+          +(!suggestion.sameEx?' <span style="color:#888;font-size:9px">(from '+suggestion.exName+')</span>':'')
+          +'</div>')
+        :''
       const nextHint=(!isDeload&&(prStreak>=1||stallWeeks>=2)&&nextEx!==exName)?`<div class="ex-next">→ next phase: ${nextEx}</div>`:``;
 
       html+=`<div class="ex-card">
@@ -458,7 +610,7 @@ function render(){
         if(warmups.length){
           html+=warmups.map(w=>`<div class="warmup-row"><span class="warmup-tag">${w.pct}%</span><span class="warmup-info">${w.weight}lbs × ${w.reps} reps</span></div>`).join("");
         } else {
-          html+=`<div class="warmup-row"><span class="warmup-tag" style="width:auto;color:#2a2a2a;font-size:10px">Log your first set to see warm-up weights</span></div>`;
+          html+=`<div class="warmup-row"><span class="warmup-tag" style="width:auto;color:#444;font-size:10px">Log your first set to see warm-up weights</span></div>`;
         }
         html+=`</div>`;
       }
@@ -540,7 +692,7 @@ function render(){
           </div>
           <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px">
             <span class="phase-pill" style="background:${pi.color}18;color:${pi.color};border:1px solid ${pi.color}33">${pi.label.toUpperCase()}</span>
-            <button style="background:none;border:1px solid #222;color:#444;padding:2px 7px;border-radius:3px;cursor:pointer;font-family:inherit;font-size:9px" onclick="openSwap('${day}',${exIdx},'${exName.replace(/'/g,"\\'")}')">override</button>
+            <button style="background:none;border:1px solid #222;color:#666;padding:2px 7px;border-radius:3px;cursor:pointer;font-family:inherit;font-size:9px" onclick="openSwap('${day}',${exIdx},'${exName.replace(/'/g,"\\'")}')">override</button>
           </div>
         </div>`;
       });
@@ -553,6 +705,10 @@ function render(){
 
   // ── PROGRESS ──
   if(tab==='progress'){
+    const chartDay=S.chartDay||'Push';
+    const chartMetric=S.chartMetric||'weight';
+
+    // Build PR map for records section
     const prMap={};
     Object.keys(PROGRAM).forEach(day=>{
       PROGRAM[day].exercises.forEach((ex,exIdx)=>{
@@ -565,14 +721,91 @@ function render(){
         });
       });
     });
-    html+=`<div class="section-title">BEST PERFORMANCE — ALL TIME</div>`;
+
+    const dayColors={'Push':'#f97316','Pull':'#a855f7','Legs':'#10b981'};
+    const metricLabel={'weight':'Max Weight (lbs)','vol':'Total Volume (lbs)'};
+
+    html+=`<div class="section-title">PROGRESS CHARTS</div>`;
+
+    // Day selector
+    html+=`<div class="chart-tabs">
+      ${Object.keys(PROGRAM).map(d=>`<button class="chart-tab${chartDay===d?' active':''}" onclick="setChartDay('${d}')">${d}</button>`).join('')}
+    </div>`;
+
+    // Metric selector
+    html+=`<div style="display:flex;gap:6px;margin-bottom:16px">
+      ${['weight','vol'].map(m=>`<button class="chart-tab${chartMetric===m?' active':''}" style="font-size:9px" onclick="setChartMetric('${m}')">${m==='weight'?'Max Weight':'Volume'}</button>`).join('')}
+    </div>`;
+
+    // Charts for each exercise in selected day
+    const hist=buildHistory(chartDay);
+    const color=dayColors[chartDay];
+    const hasAny=Object.values(hist).some(v=>v.length>0);
+
+    if(!hasAny){
+      html+=`<div class="no-data" style="padding:50px 0">No data logged for ${chartDay} yet.</div>`;
+    } else {
+      Object.entries(hist).forEach(([name,data])=>{
+        if(!data.length)return;
+        html+=`<div class="chart-card">
+          <div class="chart-title">${name}</div>
+          <div class="chart-sub">${metricLabel[chartMetric]} · ${data.length} week${data.length>1?'s':''} tracked</div>
+          ${buildChart(data,chartMetric,color)}
+        </div>`;
+      });
+    }
+
+    // PRs section
+    html+=`<div class="section-title" style="margin-top:24px">ALL-TIME RECORDS</div>`;
     const entries=Object.entries(prMap);
-    if(!entries.length){html+=`<div style="color:#333;font-size:12px;padding:40px 0;text-align:center">No sets logged yet.</div>`;}
+    if(!entries.length){html+=`<div style="color:#555;font-size:12px;padding:20px 0;text-align:center">No sets logged yet.</div>`;}
     else entries.forEach(([name,pr])=>{
       html+=`<div class="pr-row"><div><div class="pr-name">${name}</div><div class="pr-week">Week ${pr.week}</div></div><div style="text-align:right"><div class="pr-weight">${pr.weight}lbs × ${pr.reps}</div><div class="pr-vol">vol: ${Math.round(pr.vol)}lbs</div></div></div>`;
     });
+
     const sc=Object.keys(S.logs).filter(k=>k.startsWith(`w${weekNum}_`)).length;
     html+=`<div class="stats-row"><div class="stat-box"><div class="stat-val">${weekNum}</div><div class="stat-label">CURRENT WEEK</div></div><div class="stat-box"><div class="stat-val">${sc}</div><div class="stat-label">SESSIONS LOGGED</div></div></div>`;
+  }
+
+  // ── SIMULATION ──
+  if(tab==='simulation'){
+    const simDay=S.simDay||'Push';
+    const dayColors2={'Push':'#f97316','Pull':'#a855f7','Legs':'#10b981'};
+    html+=`<div class="section-title">8-WEEK PROGRESSION SIMULATION</div>`;
+    html+=`<div style="font-size:10px;color:#888;margin-bottom:16px;line-height:1.6">Assumes 2/3 sets hit top of rep range each week. Shows expected exercise rotation and weight progression from representative starting weights.</div>`;
+    html+=`<div class="day-btns">
+      ${['Push','Pull','Legs'].map(d=>`<button class="day-btn${simDay===d?' active':''}" style="${simDay===d?'color:'+dayColors2[d]+';border-color:'+dayColors2[d]+';background:rgba(249,115,22,0.08)':''}" onclick="setSimDay('${d}')">${d}</button>`).join('')}
+    </div>`;
+
+    const simExs=SIM_DATA[simDay]||[];
+    simExs.forEach(ex=>{
+      html+=`<div class="sim-card">
+        <div class="sim-card-header">
+          <div>
+            <div class="sim-ex-name">${ex.pool[0]}</div>
+            <div class="sim-pool">Pool: ${ex.pool.join(' → ')}</div>
+          </div>
+        </div>
+        <table class="sim-table">
+          <tr><th>WK</th><th>EXERCISE</th><th>PHASE</th><th>SETS</th><th>REPS</th><th>OUTCOME</th><th>NEXT WT</th></tr>
+          ${ex.results.map((r,i)=>{
+            const prev=i>0?ex.results[i-1]:null;
+            const changed=prev&&r.exercise!==prev.exercise;
+            const phaseCls=r.phase==='Accumulation'?'sim-acc':r.phase==='Intensification'?'sim-int':'sim-rea';
+            const outCls=r.outcome==='progress'?'sim-prog':r.outcome==='regress'?'sim-reg':'sim-hold';
+            return`<tr class="${changed?'sim-changed':''}">
+              <td>W${r.week}</td>
+              <td style="font-size:10px">${r.exercise}${changed?` <span style="font-size:8px;color:#3b82f6">↑ NEW</span>`:''}</td>
+              <td class="${phaseCls}" style="font-size:9px">${r.phase}</td>
+              <td>${r.sets}</td>
+              <td style="color:#777">${r.repsLogged}</td>
+              <td class="${outCls}" style="font-size:10px">${r.outcome}</td>
+              <td style="color:#10b981;font-weight:500">${r.nextWeight}lbs</td>
+            </tr>`;
+          }).join('')}
+        </table>
+      </div>`;
+    });
   }
 
   // ── NUTRITION ──
@@ -585,11 +818,11 @@ function render(){
       <div class="protein-top">
         <div>
           <div class="protein-title">PROTEIN TODAY</div>
-          <div class="protein-val">${grams}g <span style="color:#444;font-size:11px">/ ${PROTEIN_TARGET}g target</span></div>
+          <div class="protein-val">${grams}g <span style="color:#666;font-size:11px">/ ${PROTEIN_TARGET}g target</span></div>
         </div>
         <div style="text-align:right">
           <div style="font-size:20px;color:${fillColor};font-weight:500">${pct}%</div>
-          <div style="font-size:9px;color:#444">${pct>=100?'✓ TARGET MET':'remaining: '+(PROTEIN_TARGET-grams)+'g'}</div>
+          <div style="font-size:9px;color:#666">${pct>=100?'✓ TARGET MET':'remaining: '+(PROTEIN_TARGET-grams)+'g'}</div>
         </div>
       </div>
       <div class="protein-track"><div class="protein-fill" style="width:${pct}%;background:${fillColor}"></div></div>
@@ -623,8 +856,8 @@ function render(){
 
     if(mode==='session'){
       const opts=Object.keys(PROGRAM).map(d=>`<option value="${d}"${S.coachSessionDay===d?' selected':''}>${d} — ${PROGRAM[d].desc}</option>`).join('');
-      html+=`<div style="margin-bottom:12px"><div style="font-size:10px;color:#555;margin-bottom:8px;letter-spacing:.08em">SELECT SESSION TO REVIEW</div>
-        <select id="coach-day-select" style="background:#111;border:1px solid #222;color:#e8e6e0;padding:8px 12px;border-radius:4px;font-family:inherit;font-size:12px;width:100%;outline:none">${opts}</select>
+      html+=`<div style="margin-bottom:12px"><div style="font-size:10px;color:#888;margin-bottom:8px;letter-spacing:.08em">SELECT SESSION TO REVIEW</div>
+        <select id="coach-day-select" style="background:#111;border:1px solid #222;color:#f0eeea;padding:8px 12px;border-radius:4px;font-family:inherit;font-size:12px;width:100%;outline:none">${opts}</select>
       </div>
       <button onclick="runSessionReview()" style="background:#111;border:1px solid #f97316;color:#f97316;padding:10px 20px;border-radius:4px;cursor:pointer;font-family:inherit;font-size:12px;letter-spacing:.08em;width:100%">↳ REVIEW THIS SESSION</button>`;
     }
@@ -635,8 +868,8 @@ function render(){
     if(mode==='chat'){
       const history=S.chatHistory||[];
       if(history.length){
-        html+=`<div style="background:#0f0f11;border:1px solid #1e1e22;border-radius:6px;padding:14px;margin-bottom:14px;max-height:320px;overflow-y:auto">
-          ${history.map(m=>`<div style="margin-bottom:14px"><div style="font-size:9px;letter-spacing:.1em;color:${m.role==='user'?'#f97316':'#a855f7'};margin-bottom:4px">${m.role==='user'?'YOU':'CLAUDE'}</div><div style="font-size:12px;color:#c8c6c0;line-height:1.7;white-space:pre-wrap">${m.content}</div></div>`).join('')}
+        html+=`<div style="background:#0f0f11;border:1px solid #2a2a30;border-radius:6px;padding:14px;margin-bottom:14px;max-height:320px;overflow-y:auto">
+          ${history.map(m=>`<div style="margin-bottom:14px"><div style="font-size:9px;letter-spacing:.1em;color:${m.role==='user'?'#f97316':'#a855f7'};margin-bottom:4px">${m.role==='user'?'YOU':'CLAUDE'}</div><div style="font-size:12px;color:#dddbd5;line-height:1.7;white-space:pre-wrap">${m.content}</div></div>`).join('')}
         </div>`;
       }
       html+=`<div style="display:flex;gap:8px;align-items:flex-end">
@@ -646,19 +879,21 @@ function render(){
     }
 
     if(S.coachLoading){
-      html+=`<div style="display:flex;align-items:center;gap:10px;padding:20px 0;color:#555;font-size:12px">
+      html+=`<div style="display:flex;align-items:center;gap:10px;padding:20px 0;color:#888;font-size:12px">
         <div style="width:16px;height:16px;border:2px solid #222;border-top-color:#f97316;border-radius:50%;animation:spin .8s linear infinite"></div>
         Analysing your data...
       </div>`;
     }
     if(S.coachResponse&&!S.coachLoading){
-      html+=`<div style="background:#0f0f11;border:1px solid #1e1e22;border-radius:6px;padding:16px;margin-top:16px">
+      html+=`<div style="background:#0f0f11;border:1px solid #2a2a30;border-radius:6px;padding:16px;margin-top:16px">
         <div style="font-size:9px;color:#f97316;letter-spacing:.1em;margin-bottom:10px">CLAUDE'S ANALYSIS</div>
-        <div style="font-size:12px;color:#c8c6c0;line-height:1.8;white-space:pre-wrap">${S.coachResponse}</div>
+        <div style="font-size:12px;color:#dddbd5;line-height:1.8;white-space:pre-wrap">${S.coachResponse}</div>
       </div>`;
     }
     if(S.coachError&&!S.coachLoading){
-      html+=`<div style="background:#1a0f0f;border:1px solid #3a1a1a;border-radius:6px;padding:14px;margin-top:16px;font-size:11px;color:#ef4444">${S.coachError}</div>`;
+      const isNetwork=S.coachError.includes('Load failed')||S.coachError.includes('fetch')||S.coachError.includes('network');
+      const helpText=isNetwork?'<div style="font-size:10px;color:#a05050;margin-top:6px">Make sure the app is deployed on GitHub Pages — the AI coach requires an internet connection and will not work from a local file.</div>':'';
+      html+=`<div style="background:#1a0f0f;border:1px solid #3a1a1a;border-radius:6px;padding:14px;margin-top:16px;font-size:11px;color:#ef4444">${S.coachError}${helpText}</div>`;
     }
   }
 
@@ -691,17 +926,26 @@ function render(){
 // ACTIONS
 // ═══════════════════════════════════════════════════════════════════
 function adjustWeek(d){S.weekNum=Math.max(1,S.weekNum+d);save(LS.WEEK,S.weekNum);render();}
+function setChartDay(d){S.chartDay=d;render();}
+function setChartMetric(m){S.chartMetric=m;render();}
+function setSimDay(d){S.simDay=d;render();}
 function setTab(t){S.tab=t;S.coachResponse=null;S.coachError=null;render();}
 function setDay(d){S.activeDay=d;render();}
 function setCoachMode(m){S.coachMode=m;S.coachResponse=null;S.coachError=null;render();}
 
 function commitLog(day,exIdx,setIdx,restSecs){
-  const w=document.getElementById(`w_${day}_${exIdx}_${setIdx}`)?.value;
-  const r=document.getElementById(`r_${day}_${exIdx}_${setIdx}`)?.value;
+  const w=document.getElementById('w_'+day+'_'+exIdx+'_'+setIdx)?.value;
+  const r=document.getElementById('r_'+day+'_'+exIdx+'_'+setIdx)?.value;
   if(!w&&!r)return;
-  const key=lk(S.weekNum,day,exIdx);
-  if(!S.logs[key])S.logs[key]={};
-  S.logs[key][setIdx]={...S.logs[key][setIdx],weight:w||'',reps:r||'',date:today()};
+  const exName=getExField(day,exIdx,'pool');
+  // Write to name-based key (primary) and slot key (legacy compat)
+  const nameKey=nk(S.weekNum,exName);
+  const slotKey=lk(S.weekNum,day,exIdx);
+  if(!S.logs[nameKey])S.logs[nameKey]={};
+  if(!S.logs[slotKey])S.logs[slotKey]={};
+  const entry={weight:w||'',reps:r||'',date:today()};
+  S.logs[nameKey][setIdx]={...S.logs[nameKey][setIdx],...entry};
+  S.logs[slotKey][setIdx]={...S.logs[slotKey][setIdx],...entry};
   save(LS.LOGS,S.logs);
   const fk=`${day}_${exIdx}_${setIdx}`;
   S.flashKey=fk;render();
@@ -748,12 +992,14 @@ async function callClaude(messages){
   S.coachLoading=true;S.coachError=null;render();
   try{
     const res=await fetch('https://api.anthropic.com/v1/messages',{
-      method:'POST',headers:{'Content-Type':'application/json'},
+      method:'POST',
+      headers:{'Content-Type':'application/json','anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
       body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:1000,
         system:`You are an expert hypertrophy coach. The athlete is intermediate, training 3 days/week on Push/Pull/Legs with dynamic periodization and a lean bulk goal of 170g protein/day. Be specific, reference their actual numbers, no markdown formatting.`,
         messages
       })
     });
+    if(!res.ok){const err=await res.text();throw new Error(`API error ${res.status}: ${err}`);}
     const data=await res.json();
     if(data.error)throw new Error(data.error.message);
     return data.content?.[0]?.text||'No response.';
